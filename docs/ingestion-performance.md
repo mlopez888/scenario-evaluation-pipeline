@@ -27,31 +27,34 @@ oracle. The local suite passed 21/21 tests.
 
 See the [private-shard access instructions](../README.md#real-data-access-and-adapter)
 and [first-100 three-shard reproduction](multishard-results.md) for shard
-details and hashes. Keep shard files and all generated outputs outside Git. Set
-the three shard variables as shown in that reproduction, then run these
-commands from this checkout:
+details and hashes. Keep shard files and all generated outputs outside Git.
+Set the three shard variables as shown in that reproduction. From a current
+checkout of the repository, create detached worktrees for both measured
+revisions and run the same command in each:
 
 ```sh
 SHARD_00000="/private/path/to/uncompressed_scenario_validation_validation.tfrecord-00000-of-00150"
 SHARD_00007="/private/path/to/uncompressed_scenario_validation_validation.tfrecord-00007-of-00150"
 SHARD_00008="/private/path/to/uncompressed_scenario_validation_validation.tfrecord-00008-of-00150"
 
-# Baseline: check out the original revision in a separate worktree.
-git worktree add --detach /private/tmp/scenario-eval-baseline 0e04537
+# Baseline: byte-at-a-time CRC32C implementation.
+git worktree add --detach /private/tmp/scenario-eval-baseline 0ef8d31
 cd /private/tmp/scenario-eval-baseline
 python3 -m scenario_eval benchmark "$SHARD_00000" "$SHARD_00007" "$SHARD_00008" \
   --format waymo-tfrecord --max-scenarios-per-file 100 --workers 1 \
   --repetitions 3 --out /private/tmp/ingestion-profile-baseline
 
-# Optimized: run from this checkout on perf/ingestion-profile.
-cd /Users/matthewe.lopez/Documents/Projects/scenario-evaluation-ingestion-profile
+# Optimized: four-byte CRC32C implementation.
+git worktree add --detach /private/tmp/scenario-eval-optimized 0e04537
+cd /private/tmp/scenario-eval-optimized
 python3 -m scenario_eval benchmark "$SHARD_00000" "$SHARD_00007" "$SHARD_00008" \
   --format waymo-tfrecord --max-scenarios-per-file 100 --workers 1 \
   --repetitions 3 --out /private/tmp/ingestion-profile-optimized
 ```
 
-The measured baseline was the starting revision `0e04537`; the optimized
-version is this branch. This records an observed reduction on this local workload only. It does
-not establish general throughput, query improvement, or a measured three-worker
-speedup from this change. The change is CRC32C-focused; forecast and query
-semantics were not the subject of this comparison.
+Revision `0ef8d31` is the pre-optimization baseline; `0e04537` introduces the
+four-byte processing optimization. This records an observed reduction on this
+local workload only. It does not establish general throughput, query
+improvement, or a measured three-worker speedup from this change. The change is
+CRC32C-focused; forecast and query semantics were not the subject of this
+comparison.
