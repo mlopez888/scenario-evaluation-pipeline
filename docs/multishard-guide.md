@@ -10,9 +10,9 @@ Set the three paths to your private local copies and choose an output directory
 outside Git:
 
 ```sh
-SHARD_00000="/private/path/to/scenario_validation_validation.tfrecord-00000-of-00150"
-SHARD_00007="/private/path/to/scenario_validation_validation.tfrecord-00007-of-00150"
-SHARD_00008="/private/path/to/scenario_validation_validation.tfrecord-00008-of-00150"
+SHARD_00000="/private/path/to/uncompressed_scenario_validation_validation.tfrecord-00000-of-00150"
+SHARD_00007="/private/path/to/uncompressed_scenario_validation_validation.tfrecord-00007-of-00150"
+SHARD_00008="/private/path/to/uncompressed_scenario_validation_validation.tfrecord-00008-of-00150"
 OUT_ONE="/private/tmp/scenario-multishard-one"
 OUT_THREE="/private/tmp/scenario-multishard-three"
 ```
