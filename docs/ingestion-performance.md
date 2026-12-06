@@ -11,6 +11,10 @@ not representative of other shards or machines.
 | Ingestion | 64.007805041, 63.705394, 63.168061583 | 63.705394 | 48.842210167, 50.724937458, 48.956370708 | 48.956370708 | 23.2% lower |
 | Internal end-to-end | 82.115327166, 82.53167025, 82.009284917 | 82.115327166 | 67.110574667, 69.576223708, 67.225273041 | 67.225273041 | 18.1% lower |
 
+![Two comparisons of median time before and after the CRC32C change, with individual runs shown as small dots](figures/ingestion-performance.svg)
+
+CRC32C is the input record integrity check. The figure shows medians and individual runs on a shared seconds scale; the table above preserves exact values. Regenerate it with `python3 scripts/render_ingestion_figure.py`; verify the committed bytes with `python3 scripts/render_ingestion_figure.py --check`.
+
 These internal timers exclude interpreter startup. Both versions returned run ID
 `b38ed41ab3cd9102917c` and byte-identical canonical output with SHA-256
 `94cf3d93b45146648379095a10c2b25677b05140812d6b71359bd65a902d6b2b`. An
