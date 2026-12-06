@@ -1,4 +1,4 @@
-# Measured fixture results and pending real-data stage
+# Measured fixture results and limited local real-data results
 
 The checked-in sample is **synthetic** and deliberately tiny. The fixture measurements below were recorded for the original 0.1.0 contract; schema and canonical hashes change under 0.2.0. With Python 3.12.16, `python3 -m unittest discover -s tests -v` passed eight tests in this workspace. A local run with two workers accepted two fixture scenarios and eight tracks (328 state rows), rejected one malformed scenario with duplicate timestamps, and produced 22 vehicle/horizon/baseline forecast rows. Tests separately checked missing history/future states, duplicate IDs and scenarios, malformed JSON or tracks, CRC/truncated records, changed future truth, input and worker order, retry and interruption.
 
