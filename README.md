@@ -1,0 +1,80 @@
+# Scenario Evaluation Pipeline (fixture-backed prototype)
+
+A local evaluation pipeline for driving-like trajectories. This version ingests **synthetic fixtures**, validates tracks and timestamps, writes queryable SQLite tables, scores constant-position and constant-velocity forecasts at 1 s and 3 s, and measures whether canonical records survive reordered inputs, different worker counts, and safe retries. **A small real-data validation subset has been run; results are limited to that subset.**
+
+It complements [Dispatch Replay Lab](https://github.com/mlopez888/dispatch-replay-lab) (dispatch policy simulation) and [Robot Dynamics Validation Lab](https://github.com/mlopez888/robot-dynamics-validation) (dynamics validation) by emphasizing external scenario ingestion, SQL-backed evaluation, and reproducible outputs. It is local multiprocessing, not a distributed system.
+
+The included [fixture CI workflow](.github/workflows/ci.yml) is ready for a future GitHub repository; no remote CI run has been reported for this prototype.
+
+## Run without any dataset access
+
+Requires Python 3.10+; fixture ingestion and all tests use only the standard library. From this directory:
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m scenario_eval run fixtures/synthetic_scenarios.json --out results/local --workers 2
+python3 -m scenario_eval query --out results/local --slice all
+python3 -m scenario_eval benchmark fixtures/synthetic_scenarios.json --out results/local --workers 2 --repetitions 5
+```
+
+`results/local/CURRENT` points at an immutable `runs/<run_id>/` containing `results.sqlite`, `manifest.json`, `canonical.jsonl`, and `summary.json`. The tracked fixture is explicitly synthetic; its numbers do not measure prediction performance on real roads.
+
+Try the same input with a different worker count and compare the outputs:
+
+```sh
+python3 -m scenario_eval run fixtures/synthetic_scenarios.json --out results/second --workers 1
+python3 -m scenario_eval compare results/local results/second
+```
+
+The comparison checks sorted, schema-aware canonical records exactly by default. A finite absolute `--tolerance` is available for explicitly reported cross-environment numerical comparisons; nonnumeric records still must match. The input manifest records shard filenames and SHA-256 hashes, so changed source bytes remain visible even if normalized results are equivalent.
+
+## Real-data access and adapter
+
+The intended real source is the [Waymo Open Motion Dataset v1.3.1](https://waymo.com/open/download/) in **Scenario-proto TFRecord**, from the **training or validation** split. Waymo describes each scenario's tracks and timestamps, the prediction-time `current_time_index`, and future labels in its [Motion format guide](https://waymo.com/open/data/motion/) and [Scenario proto](https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/protos/scenario.proto). Test-split future states are hidden and cannot support this evaluation.
+
+Waymo's [dataset terms](https://waymo.com/open/terms/) specify noncommercial use and an attribution form for work made using its data. The terms offer this citation:
+
+```bibtex
+@misc{waymo_open_dataset,
+  title={Waymo Open Dataset: An autonomous driving dataset},
+  website={\url{https://www.waymo.com/open}},
+  year={2019-2025}
+}
+```
+
+1. Visit [Waymo Open Dataset](https://waymo.com/open/), select **Access Waymo Open Dataset**, sign in, read and accept the [dataset terms](https://waymo.com/open/terms/) if you agree.
+2. From Motion Dataset **v1.3.1**, download **one training or validation Scenario-proto TFRecord shard** to a private directory outside this repo. Do not select the `tf.Example` format. Note its exact version, split, filename and SHA-256 hash in your private experiment notes.
+3. From this project directory, run the selected shard. The adapter checks TFRecord CRC32C and decodes only the published Scenario fields it needs (scenario ID, timestamps, current index, track IDs/types, and valid x/y); no TensorFlow or Waymo Python package is required for this narrow read path:
+
+```sh
+python3 -m scenario_eval run /private/path/to/your-shard.tfrecord --format waymo-tfrecord --max-scenarios-per-file 20 --out results/local-waymo
+python3 -m scenario_eval query --out results/local-waymo --slice turn
+```
+
+The TFRecord adapter has passed synthetic binary fixtures and parsed a small real validation subset. A comparison with Waymo’s generated parser remains pending. Its narrow Protocol Buffers decoder follows the linked official field definitions, skips unrelated fields, and rejects unexpected types for fields it uses; it is not a replacement for Waymo's full generated parser. A shard may be large; 20 records is a *local prototype subset*, not a representative random sample. Do not publish raw shards, queryable databases, canonical track records, or extracts from the dataset without checking the agreement and sharing scope. The code and synthetic fixture can be shared separately; this project does not claim Waymo affiliation or an official benchmark result.
+
+The observed local subset and its limits are recorded in [results](docs/results.md). This is an independent project, not an official Waymo benchmark or a Waymo-affiliated project.
+
+## Design and outputs
+
+See [design](docs/design.md) for the time boundary, slice and eligibility definitions, tables, and retry semantics. The [staged roadmap](docs/roadmap.md) records completed and pending work. [Results and gaps](docs/results.md) separates measured fixture results from pending real-data measurements. The canonical JSONL contains all accepted track states, including held-out future truth, plus eligibility and evaluation tables. Keep output directories private for real inputs.
+
+Run the example SQL query directly if you have the SQLite CLI:
+
+```sh
+sqlite3 results/local/runs/$(cat results/local/CURRENT)/results.sqlite "SELECT slice, horizon_s, baseline, count, mean_displacement_error_m FROM slice_results ORDER BY slice, horizon_s, baseline;"
+```
+
+`mean_displacement_error_m` is this project's mean **endpoint** position error for eligible vehicles at an approximately 1 s or 3 s future sample. Actual elapsed time is stored per forecast. It is not a verified Waymo challenge metric, a full-trajectory ADE, or evidence of on-road driving quality.
+
+## Reproduce the measured private subset
+
+With the licensed v1.3.1 validation Scenario-proto shard in a private directory, run:
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m scenario_eval benchmark /private/path/to/uncompressed_scenario_validation_validation.tfrecord-00000-of-00150 --format waymo-tfrecord --max-scenarios-per-file 20 --workers 2 --repetitions 3 --out /private/path/to/output
+python3 -m scenario_eval query --out /private/path/to/output --slice all
+```
+
+Keep the output path outside this repository. Check the input SHA-256 against [results](docs/results.md) before comparing values. The first 20 records are a fixed convenience sample; they do not measure population performance.
