@@ -2,7 +2,7 @@
 
 | Stage | Status | Evidence / exit condition |
 | --- | --- | --- |
-| 1. Define subset and data contract | Done | [Design](design.md): first 20 scenarios per supplied shard, 1 s and 3 s custom endpoint metrics, vehicle-only targets, past-only slices, SQLite and canonical records. |
+| 1. Define subset and data contract | Done | [Design](design.md): first N records per supplied file (default 20), 1 s and 3 s custom endpoint metrics, vehicle-only targets, past-only slices, SQLite and canonical records. |
 | 2. Fixture end to end | Done locally | Ingest, validate, query, score, and report from synthetic JSON without optional packages. |
 | 3. Reliability and local fixture timing | Done locally | Unit tests for corrupted data, missing states, repeated input, record order, workers, future-leak checks, and an injected interruption; [fixture measurements](results.md). |
 | 4. Real Waymo adapter integration | Completed for documented smoke samples; generated-parser comparison not done | The adapter processed private validation Scenario-proto shards. See [decoder validation](decoder-validation.md) for an independent reader comparison; it does not establish agreement with Waymo's generated parser. |
