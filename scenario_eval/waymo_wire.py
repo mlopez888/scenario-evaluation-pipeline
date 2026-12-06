@@ -80,6 +80,8 @@ def _track(data):
     for number, wire, value in _fields(data):
         if number == 1:
             _expected(wire, 0, "track id")
+            if value > 0x7fffffff:
+                raise ValueError("track id must be a nonnegative int32")
             tid = value
         elif number == 2:
             _expected(wire, 0, "object type")
@@ -88,7 +90,9 @@ def _track(data):
             _expected(wire, 2, "state")
             states.append(_state(value))
     types = {1: "vehicle", 2: "pedestrian", 3: "cyclist", 4: "other"}
-    return {"id": tid, "type": types.get(kind, "other"), "states": states}
+    if kind not in types:
+        raise ValueError("unset or unknown track object type")
+    return {"id": tid, "type": types[kind], "states": states}
 
 
 def decode_scenario(data):
