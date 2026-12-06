@@ -97,6 +97,21 @@ class MultiFileTests(unittest.TestCase):
             self.assertEqual([p.name for p in (out / "runs").iterdir()], [first["run_id"]])
             self.assertFalse(list(out.glob(".stage-*")))
 
+    def test_invalid_json_file_aborts_without_replacing_current(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            healthy, invalid = root / "healthy.json", root / "invalid.json"
+            healthy.write_text(json.dumps(scenario(self.good, "healthy")))
+            invalid.write_text("{")
+            out = root / "out"
+            first = run([healthy], "json", out)
+            previous = (out / "CURRENT").read_bytes()
+            with self.assertRaisesRegex(ValueError, "invalid JSON"):
+                run([healthy, invalid], "json", out, workers=2)
+            self.assertEqual((out / "CURRENT").read_bytes(), previous)
+            self.assertEqual({p.name for p in (out / "runs").iterdir()}, {first["run_id"]})
+            self.assertFalse(list(out.glob(".stage-*")))
+
     def test_multifile_interruption_then_retry(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

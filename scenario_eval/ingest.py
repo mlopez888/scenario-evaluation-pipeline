@@ -79,8 +79,7 @@ def parse_file(args):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (ValueError, UnicodeError) as exc:
-            return [], [{"source": path.name, "scenario_id": None,
-                         "reason": "invalid_json", "detail": str(exc)[:180]}]
+            raise ValueError(f"invalid JSON in {path.name}: {exc}") from exc
         items = data if isinstance(data, list) else [data]
         items = items[:limit]
     elif fmt == "waymo-tfrecord":
