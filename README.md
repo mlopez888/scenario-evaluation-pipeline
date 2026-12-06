@@ -2,6 +2,10 @@
 
 A local evaluation pipeline for driving-like trajectories. It ingests synthetic fixtures and private Waymo Scenario-proto shards, validates tracks and timestamps, writes queryable SQLite tables, scores custom constant-position and constant-velocity endpoint errors at 1 s and 3 s, and checks canonical output across input order, worker counts, and retries. Real-data results are limited to the measured convenience samples described below.
 
+![Synthetic fixture_turn vehicle v1 x/y plot: solid blue observed positions end at the current prediction point; dashed gray positions are held-out future truth. A magenta ring marks both constant-position endpoints, orange and red triangles mark constant-velocity endpoints at 1 s and 3 s, and green diamonds mark the matching truth points.](docs/figures/forecast-boundary.svg)
+
+*Fixture-only endpoint evaluation for one vehicle. Lines connect observed or held-out states; the baselines predict endpoint positions, not full future trajectories.* Regenerate with `python3 scripts/render_forecast_boundary.py` and verify with `python3 scripts/render_forecast_boundary.py --check`.
+
 It complements [Dispatch Replay Lab](https://github.com/mlopez888/dispatch-replay-lab) (dispatch policy simulation) and [Robot Dynamics Validation Lab](https://github.com/mlopez888/robot-dynamics-validation) (dynamics validation) by emphasizing external scenario ingestion, SQL-backed evaluation, and reproducible outputs. It is local multiprocessing, not a distributed system.
 
 The [CI workflow](.github/workflows/ci.yml) runs the fixture suite on pushes and pull requests.
