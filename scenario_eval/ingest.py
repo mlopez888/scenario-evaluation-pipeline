@@ -88,10 +88,9 @@ def parse_file(args):
         try:
             for payload in tfrecords(path, limit):
                 items.append(decode_scenario(payload))
-        except Exception as exc:
-            # A damaged shard is rejected in full; do not quietly publish a prefix.
-            return [], [{"source": path.name, "scenario_id": None,
-                         "reason": "invalid_tfrecord", "detail": str(exc)[:180]}]
+        except (ValueError, struct.error) as exc:
+            # A damaged selected record aborts the whole run before publication.
+            raise ValueError(f"invalid TFRecord in {path.name}: {exc}") from exc
     else:
         raise ValueError("unsupported input format")
     for item in items:
