@@ -30,9 +30,27 @@ def _crc_table():
 CRC32C_TABLE = _crc_table()
 
 
+def _crc_tables():
+    tables = [CRC32C_TABLE]
+    for _ in range(3):
+        previous = tables[-1]
+        tables.append(tuple(CRC32C_TABLE[value & 0xff] ^ (value >> 8)
+                            for value in previous))
+    return tuple(tables)
+
+
+CRC32C_TABLES = _crc_tables()
+
+
 def _crc32c(data):
     crc = 0xffffffff
-    for byte in data:
+    bulk = len(data) & ~3
+    t0, t1, t2, t3 = CRC32C_TABLES
+    for word, in struct.iter_unpack("<I", memoryview(data)[:bulk]):
+        value = crc ^ word
+        crc = (t3[value & 0xff] ^ t2[(value >> 8) & 0xff] ^
+               t1[(value >> 16) & 0xff] ^ t0[(value >> 24) & 0xff])
+    for byte in memoryview(data)[bulk:]:
         crc = CRC32C_TABLE[(crc ^ byte) & 0xff] ^ (crc >> 8)
     return crc ^ 0xffffffff
 
