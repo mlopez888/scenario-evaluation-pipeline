@@ -1,0 +1,23 @@
+name: Fixture pipeline
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify fixture regeneration
+        run: |
+          python3 scripts/make_fixture.py
+          git diff --exit-code -- fixtures/synthetic_scenarios.json
+      - name: Run pipeline tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Compare repeat runs
+        run: |
+          python3 -m scenario_eval run fixtures/synthetic_scenarios.json --out results/ci-one --workers 1
+          python3 -m scenario_eval run fixtures/synthetic_scenarios.json --out results/ci-two --workers 2
+          python3 -m scenario_eval compare results/ci-one results/ci-two
