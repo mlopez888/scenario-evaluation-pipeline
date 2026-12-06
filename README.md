@@ -55,6 +55,8 @@ The TFRecord adapter has passed synthetic binary fixtures and parsed a small rea
 
 The observed local subset and its limits are recorded in [results](docs/results.md). This is an independent project, not an official Waymo benchmark or a Waymo-affiliated project.
 
+The [single-shard scale study](docs/scale-study.md) measured the first 200 records of one private validation shard: 200 accepted scenarios, 12,811 tracks, and 21,896 baseline-specific forecast rows. The integrated run's five-run median was 54.929 s for the full process, and its canonical outputs matched the frozen-`main` run. These exploratory measurements do not establish representative throughput or an official Waymo metric; the shard and per-track outputs remain private.
+
 ## Design and outputs
 
 See [design](docs/design.md) for the time boundary, slice and eligibility definitions, tables, and retry semantics. The [staged roadmap](docs/roadmap.md) records completed and pending work. [Results and gaps](docs/results.md) separates measured fixture results from the limited local real-data measurements. The canonical JSONL contains all accepted track states, including held-out future truth, plus eligibility and evaluation tables. Keep output directories private for real inputs.
