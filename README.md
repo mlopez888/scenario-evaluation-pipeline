@@ -1,10 +1,10 @@
-# Scenario Evaluation Pipeline (fixture-backed prototype)
+# Scenario Evaluation Pipeline
 
-A local evaluation pipeline for driving-like trajectories. This version ingests **synthetic fixtures**, validates tracks and timestamps, writes queryable SQLite tables, scores constant-position and constant-velocity forecasts at 1 s and 3 s, and measures whether canonical records survive reordered inputs, different worker counts, and safe retries. **A small real-data validation subset has been run; results are limited to that subset.**
+A local evaluation pipeline for driving-like trajectories. It ingests synthetic fixtures and private Waymo Scenario-proto shards, validates tracks and timestamps, writes queryable SQLite tables, scores custom constant-position and constant-velocity endpoint errors at 1 s and 3 s, and checks canonical output across input order, worker counts, and retries. Real-data results are limited to the measured convenience samples described below.
 
 It complements [Dispatch Replay Lab](https://github.com/mlopez888/dispatch-replay-lab) (dispatch policy simulation) and [Robot Dynamics Validation Lab](https://github.com/mlopez888/robot-dynamics-validation) (dynamics validation) by emphasizing external scenario ingestion, SQL-backed evaluation, and reproducible outputs. It is local multiprocessing, not a distributed system.
 
-The included [fixture CI workflow](.github/workflows/ci.yml) is ready for a future GitHub repository; no remote CI run has been reported for this prototype.
+The [CI workflow](.github/workflows/ci.yml) runs the fixture suite on pushes and pull requests.
 
 ## Run without any dataset access
 
@@ -51,11 +51,15 @@ python3 -m scenario_eval run /private/path/to/your-shard.tfrecord --format waymo
 python3 -m scenario_eval query --out "$HOME/waymo-data/pipeline-output" --slice turn
 ```
 
-The TFRecord adapter has passed synthetic binary fixtures and parsed a small real validation subset. A comparison with Waymo’s generated parser remains pending. Its narrow Protocol Buffers decoder follows the linked official field definitions, skips unrelated fields, and rejects unexpected types for fields it uses; it is not a replacement for Waymo's full generated parser. A shard may be large; 20 records is a *local prototype subset*, not a representative random sample. Do not publish raw shards, queryable databases, canonical track records, or extracts from the dataset without checking the agreement and sharing scope. The code and synthetic fixture can be shared separately; this project does not claim Waymo affiliation or an official benchmark result.
+The TFRecord adapter has passed synthetic binary fixtures and parsed private real validation subsets. A comparison with Waymo’s generated parser has not been performed. Its narrow Protocol Buffers decoder follows the linked official field definitions, skips unrelated fields, and rejects unexpected types for fields it uses; it is not a replacement for Waymo's full generated parser. First-N records are convenience samples, not representative random samples. Do not publish raw shards, queryable databases, canonical track records, or extracts from the dataset without checking the agreement and sharing scope. The code and synthetic fixture can be shared separately; this project does not claim Waymo affiliation or an official benchmark result.
 
 The observed local subset and its limits are recorded in [results](docs/results.md). This is an independent project, not an official Waymo benchmark or a Waymo-affiliated project.
 
 The [single-shard scale study](docs/scale-study.md) measured the first 200 records of one private validation shard: 200 accepted scenarios, 12,811 tracks, and 21,896 baseline-specific forecast rows. The integrated run's five-run median was 54.929 s for the full process, and its canonical outputs matched the frozen-`main` run. These exploratory measurements do not establish representative throughput or an official Waymo metric; the shard and per-track outputs remain private.
+
+A separate [three-shard smoke reproduction guide](docs/multishard-guide.md) covers the first 20 records from private validation shards 00000, 00007, and 00008. It records 60 accepted scenarios, 3,464 tracks, 315,224 state rows, and exact canonical equality when input order and worker count changed. This checked output reproducibility for that run; it did not measure worker speedup.
+
+The completed [three-shard first-100 results](docs/multishard-results.md) record the 300-scenario canonical output, a grouped one-worker/three-worker timing comparison, and a four-run alternating-order check. The observed timings do not establish a precise full-process speedup.
 
 ## Design and outputs
 

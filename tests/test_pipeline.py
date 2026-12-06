@@ -96,9 +96,8 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(left["manifest"]["canonical_sha256"], right["manifest"]["canonical_sha256"])
             self.assertNotEqual(left["run_id"], right["run_id"])
             p.write_text("not json")
-            accepted, rejected = parse_file((str(p), "json", 20))
-            self.assertFalse(accepted)
-            self.assertEqual(rejected[0]["reason"], "invalid_json")
+            with self.assertRaisesRegex(ValueError, "invalid JSON"):
+                parse_file((str(p), "json", 20))
 
     def test_no_future_leak_into_forecast_or_slices(self):
         original = validate(self.s[0])
