@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="530" viewBox="0 0 1000 530" role="img" aria-labelledby="title desc">
+<title id="title">One-worker CRC32C ingestion profile</title>
+<desc id="desc">Two dot-plot panels compare three baseline and three optimized local samples for ingestion and internal end-to-end time. Diamonds mark medians.</desc>
+<style>text{font-family:system-ui,-apple-system,sans-serif;fill:#17233b} .title{font-size:20px;font-weight:700} .head{font-size:16px;font-weight:700} .body{font-size:13px} .small{font-size:11px} .axis{stroke:#9aa8bc;stroke-width:1} .grid{stroke:#e3e9f2;stroke-width:1} .baseline{fill:#255da8} .optimized{fill:#bd5a20}</style>
+<rect width="1000" height="530" fill="#fff"/>
+<text class="title" x="30" y="34">CRC32C ingestion profile</text>
+<text class="body" x="30" y="56">One worker · first 100 records from each of three private validation shards · 300 accepted scenarios</text>
+<rect x="20" y="79" width="960" height="166" rx="8" fill="#f8fafd" stroke="#dce4ef"/>
+<text class="head" x="36" y="104">Ingestion</text>
+<text class="body" x="760" y="104">23.2% lower median</text>
+<text class="body" x="36" y="134">Baseline</text>
+<circle class="baseline" cx="460.475" cy="119" r="4.5" data-value="64.007805041"><title>64.007805041 s</title></circle>
+<circle class="baseline" cx="457.572" cy="130" r="4.5" data-value="63.705394"><title>63.705394 s</title></circle>
+<circle class="baseline" cx="452.413" cy="141" r="4.5" data-value="63.168061583"><title>63.168061583 s</title></circle>
+<path class="baseline" d="M 457.572 99 L 464.572 106 L 457.572 113 L 450.572 106 Z"><title>Median 63.705394 s</title></path>
+<text class="small" x="230" y="159">samples: 64.007805041 · 63.705394 · 63.168061583 s</text>
+<text class="body" x="760" y="134">median 63.705394 s</text>
+<text class="body" x="36" y="202">Optimized</text>
+<circle class="optimized" cx="314.885" cy="187" r="4.5" data-value="48.842210167"><title>48.842210167 s</title></circle>
+<circle class="optimized" cx="332.959" cy="198" r="4.5" data-value="50.724937458"><title>50.724937458 s</title></circle>
+<circle class="optimized" cx="315.981" cy="209" r="4.5" data-value="48.956370708"><title>48.956370708 s</title></circle>
+<path class="optimized" d="M 315.981 167 L 322.981 174 L 315.981 181 L 308.981 174 Z"><title>Median 48.956370708 s</title></path>
+<text class="small" x="230" y="227">samples: 48.842210167 · 50.724937458 · 48.956370708 s</text>
+<text class="body" x="760" y="202">median 48.956370708 s</text>
+<rect x="20" y="259" width="960" height="166" rx="8" fill="#f8fafd" stroke="#dce4ef"/>
+<text class="head" x="36" y="284">Internal end-to-end</text>
+<text class="body" x="760" y="284">18.1% lower median</text>
+<text class="body" x="36" y="314">Baseline</text>
+<circle class="baseline" cx="634.307" cy="299" r="4.5" data-value="82.115327166"><title>82.115327166 s</title></circle>
+<circle class="baseline" cx="638.304" cy="310" r="4.5" data-value="82.53167025"><title>82.53167025 s</title></circle>
+<circle class="baseline" cx="633.289" cy="321" r="4.5" data-value="82.009284917"><title>82.009284917 s</title></circle>
+<path class="baseline" d="M 634.307 279 L 641.307 286 L 634.307 293 L 627.307 286 Z"><title>Median 82.115327166 s</title></path>
+<text class="small" x="230" y="339">samples: 82.115327166 · 82.53167025 · 82.009284917 s</text>
+<text class="body" x="760" y="314">median 82.115327166 s</text>
+<text class="body" x="36" y="382">Optimized</text>
+<circle class="optimized" cx="490.262" cy="367" r="4.5" data-value="67.110574667"><title>67.110574667 s</title></circle>
+<circle class="optimized" cx="513.932" cy="378" r="4.5" data-value="69.576223708"><title>69.576223708 s</title></circle>
+<circle class="optimized" cx="491.363" cy="389" r="4.5" data-value="67.225273041"><title>67.225273041 s</title></circle>
+<path class="optimized" d="M 491.363 347 L 498.363 354 L 491.363 361 L 484.363 354 Z"><title>Median 67.225273041 s</title></path>
+<text class="small" x="230" y="407">samples: 67.110574667 · 69.576223708 · 67.225273041 s</text>
+<text class="body" x="760" y="382">median 67.225273041 s</text>
+<line class="axis" x1="230" y1="453" x2="710" y2="453"/>
+<line class="axis" x1="230.000" y1="453" x2="230.000" y2="459"/>
+<text class="small" x="230.000" y="475" text-anchor="middle">40</text>
+<line class="axis" x1="326.000" y1="453" x2="326.000" y2="459"/>
+<text class="small" x="326.000" y="475" text-anchor="middle">50</text>
+<line class="axis" x1="422.000" y1="453" x2="422.000" y2="459"/>
+<text class="small" x="422.000" y="475" text-anchor="middle">60</text>
+<line class="axis" x1="518.000" y1="453" x2="518.000" y2="459"/>
+<text class="small" x="518.000" y="475" text-anchor="middle">70</text>
+<line class="axis" x1="614.000" y1="453" x2="614.000" y2="459"/>
+<text class="small" x="614.000" y="475" text-anchor="middle">80</text>
+<line class="axis" x1="710.000" y1="453" x2="710.000" y2="459"/>
+<text class="small" x="710.000" y="475" text-anchor="middle">90</text>
+<text class="body" x="470" y="495" text-anchor="middle">Seconds · shared horizontal scale</text>
+<text class="small" x="30" y="518">Local measurements · circles: individual runs · diamonds: medians · internal timer excludes interpreter startup</text>
+</svg>

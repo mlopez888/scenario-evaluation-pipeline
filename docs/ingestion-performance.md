@@ -11,6 +11,10 @@ not representative of other shards or machines.
 | Ingestion | 64.007805041, 63.705394, 63.168061583 | 63.705394 | 48.842210167, 50.724937458, 48.956370708 | 48.956370708 | 23.2% lower |
 | Internal end-to-end | 82.115327166, 82.53167025, 82.009284917 | 82.115327166 | 67.110574667, 69.576223708, 67.225273041 | 67.225273041 | 18.1% lower |
 
+![Dot plots of all six samples and medians for each internal timer](figures/ingestion-performance.svg)
+
+The figure shows the same local one-worker samples and medians on a shared seconds scale. Regenerate it with `python3 scripts/render_ingestion_figure.py`; verify the committed bytes with `python3 scripts/render_ingestion_figure.py --check`.
+
 These internal timers exclude interpreter startup. Both versions returned run ID
 `b38ed41ab3cd9102917c` and byte-identical canonical output with SHA-256
 `94cf3d93b45146648379095a10c2b25677b05140812d6b71359bd65a902d6b2b`. An
