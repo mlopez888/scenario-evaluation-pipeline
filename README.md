@@ -67,6 +67,10 @@ The completed [three-shard first-100 results](docs/multishard-results.md) record
 
 The [CRC32C ingestion profile](docs/ingestion-performance.md) compares repeated one-worker runs of the same first-100-per-shard subset before and after the CRC32C optimization. It reports an observed local reduction with identical canonical output, not a general throughput or three-worker speedup claim.
 
+![Dot plots of baseline and optimized ingestion and internal run times](docs/figures/ingestion-performance.svg)
+
+*Three local runs per version on the first 100 records from each of three private shards; the internal timer excludes Python startup. See the [ingestion profile](docs/ingestion-performance.md) for exact values and limits.*
+
 ## Design and outputs
 
 See [design](docs/design.md) for the time boundary, slice and eligibility definitions, tables, and retry semantics. The [staged roadmap](docs/roadmap.md) records completed and pending work. [Results and gaps](docs/results.md) separates measured fixture results from the limited local real-data measurements. The canonical JSONL contains all accepted track states, including held-out future truth, plus eligibility and evaluation tables. Keep output directories private for real inputs.
