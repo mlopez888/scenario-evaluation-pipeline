@@ -47,8 +47,8 @@ Waymo's [dataset terms](https://waymo.com/open/terms/) specify noncommercial use
 3. From this project directory, run the selected shard. The adapter checks TFRecord CRC32C and decodes only the published Scenario fields it needs (scenario ID, timestamps, current index, track IDs/types, and valid x/y); no TensorFlow or Waymo Python package is required for this narrow read path:
 
 ```sh
-python3 -m scenario_eval run /private/path/to/your-shard.tfrecord --format waymo-tfrecord --max-scenarios-per-file 20 --out results/local-waymo
-python3 -m scenario_eval query --out results/local-waymo --slice turn
+python3 -m scenario_eval run /private/path/to/your-shard.tfrecord --format waymo-tfrecord --max-scenarios-per-file 20 --out "$HOME/waymo-data/pipeline-output"
+python3 -m scenario_eval query --out "$HOME/waymo-data/pipeline-output" --slice turn
 ```
 
 The TFRecord adapter has passed synthetic binary fixtures and parsed a small real validation subset. A comparison with Waymo’s generated parser remains pending. Its narrow Protocol Buffers decoder follows the linked official field definitions, skips unrelated fields, and rejects unexpected types for fields it uses; it is not a replacement for Waymo's full generated parser. A shard may be large; 20 records is a *local prototype subset*, not a representative random sample. Do not publish raw shards, queryable databases, canonical track records, or extracts from the dataset without checking the agreement and sharing scope. The code and synthetic fixture can be shared separately; this project does not claim Waymo affiliation or an official benchmark result.
@@ -57,7 +57,7 @@ The observed local subset and its limits are recorded in [results](docs/results.
 
 ## Design and outputs
 
-See [design](docs/design.md) for the time boundary, slice and eligibility definitions, tables, and retry semantics. The [staged roadmap](docs/roadmap.md) records completed and pending work. [Results and gaps](docs/results.md) separates measured fixture results from pending real-data measurements. The canonical JSONL contains all accepted track states, including held-out future truth, plus eligibility and evaluation tables. Keep output directories private for real inputs.
+See [design](docs/design.md) for the time boundary, slice and eligibility definitions, tables, and retry semantics. The [staged roadmap](docs/roadmap.md) records completed and pending work. [Results and gaps](docs/results.md) separates measured fixture results from the limited local real-data measurements. The canonical JSONL contains all accepted track states, including held-out future truth, plus eligibility and evaluation tables. Keep output directories private for real inputs.
 
 Run the example SQL query directly if you have the SQLite CLI:
 
