@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+results/
+data/
+*.tfrecord
+*.tfrecord-*
+*.tfrecords
+*.sqlite
+canonical.jsonl
+*.db
