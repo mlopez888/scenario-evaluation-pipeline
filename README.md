@@ -59,6 +59,8 @@ The [single-shard scale study](docs/scale-study.md) measured the first 200 recor
 
 A separate [three-shard smoke reproduction guide](docs/multishard-guide.md) covers the first 20 records from private validation shards 00000, 00007, and 00008. It records 60 accepted scenarios, 3,464 tracks, 315,224 state rows, and exact canonical equality when input order and worker count changed. This checked output reproducibility for that run; it did not measure worker speedup.
 
+The completed [three-shard first-100 results](docs/multishard-results.md) record the 300-scenario canonical output, a grouped one-worker/three-worker timing comparison, and a four-run alternating-order check. The observed timings do not establish a precise full-process speedup.
+
 ## Design and outputs
 
 See [design](docs/design.md) for the time boundary, slice and eligibility definitions, tables, and retry semantics. The [staged roadmap](docs/roadmap.md) records completed and pending work. [Results and gaps](docs/results.md) separates measured fixture results from the limited local real-data measurements. The canonical JSONL contains all accepted track states, including held-out future truth, plus eligibility and evaluation tables. Keep output directories private for real inputs.
