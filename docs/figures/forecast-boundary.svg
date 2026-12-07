@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="900" viewBox="0 0 1100 900" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Synthetic fixture: endpoint forecast evaluation for vehicle v1</title>
+<desc id="figure-desc">X and Y positions in meters for synthetic fixture_turn vehicle v1. Solid blue points and line are observed through the current prediction point. A dashed gray line and points are held-out future truth. A magenta ring at the current point marks both constant-position endpoints. Orange and red triangles mark constant-velocity endpoints at one and three seconds. Green diamonds mark their corresponding future truth points. Only endpoints are predicted; the lines show observed and truth states, not predicted trajectories.</desc>
+<rect width="1100" height="900" fill="#ffffff"/>
+<text x="70" y="44" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#152336">How one endpoint forecast is evaluated</text>
+<text x="70" y="71" font-family="Arial,sans-serif" font-size="16" fill="#46576b">SYNTHETIC FIXTURE · fixture_turn / vehicle v1 · x/y in meters</text>
+<rect x="98" y="87" width="422" height="755" rx="10" fill="#fafcff" stroke="#cbd5df"/>
+<line x1="130.00" y1="100" x2="130.00" y2="810" stroke="#e2e9f0"/>
+<text x="130.00" y="835" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#46576b">0</text>
+<line x1="255.00" y1="100" x2="255.00" y2="810" stroke="#e2e9f0"/>
+<text x="255.00" y="835" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#46576b">5</text>
+<line x1="380.00" y1="100" x2="380.00" y2="810" stroke="#e2e9f0"/>
+<text x="380.00" y="835" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#46576b">10</text>
+<line x1="130" y1="810.00" x2="480" y2="810.00" stroke="#e2e9f0"/>
+<text x="117" y="815.00" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#46576b">0</text>
+<line x1="130" y1="685.00" x2="480" y2="685.00" stroke="#e2e9f0"/>
+<text x="117" y="690.00" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#46576b">5</text>
+<line x1="130" y1="560.00" x2="480" y2="560.00" stroke="#e2e9f0"/>
+<text x="117" y="565.00" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#46576b">10</text>
+<line x1="130" y1="435.00" x2="480" y2="435.00" stroke="#e2e9f0"/>
+<text x="117" y="440.00" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#46576b">15</text>
+<line x1="130" y1="310.00" x2="480" y2="310.00" stroke="#e2e9f0"/>
+<text x="117" y="315.00" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#46576b">20</text>
+<line x1="130" y1="185.00" x2="480" y2="185.00" stroke="#e2e9f0"/>
+<text x="117" y="190.00" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#46576b">25</text>
+<text x="305" y="867" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#25364a">x (m)</text>
+<text x="61" y="470" transform="rotate(-90 61 470)" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#25364a">y (m)</text>
+<polyline points="130.00,810.00 137.50,810.00 145.00,810.00 152.50,810.00 160.00,810.00 167.50,810.00 175.00,810.00 182.50,810.00 190.00,810.00 197.50,810.00 205.00,803.25" fill="none" stroke="#1769aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="205.00,803.25 212.50,795.50 220.00,786.75 227.50,777.00 235.00,766.25 242.50,754.50 250.00,741.75 257.50,728.00 265.00,713.25 272.50,697.50 280.00,680.75 287.50,663.00 295.00,644.25 302.50,624.50 310.00,603.75 317.50,582.00 325.00,559.25 332.50,535.50 340.00,510.75 347.50,485.00 355.00,458.25 362.50,430.50 370.00,401.75 377.50,372.00 385.00,341.25 392.50,309.50 400.00,276.75 407.50,243.00 415.00,208.25 422.50,172.50 430.00,135.75" fill="none" stroke="#7a8795" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<circle cx="130.00" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="137.50" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="145.00" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="152.50" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="160.00" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="167.50" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="175.00" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="182.50" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="190.00" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="197.50" cy="810.00" r="3" fill="#1769aa" stroke="none" stroke-width="1"/>
+<circle cx="212.50" cy="795.50" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="220.00" cy="786.75" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="227.50" cy="777.00" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="235.00" cy="766.25" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="242.50" cy="754.50" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="250.00" cy="741.75" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="257.50" cy="728.00" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="265.00" cy="713.25" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="272.50" cy="697.50" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="280.00" cy="680.75" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="287.50" cy="663.00" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="295.00" cy="644.25" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="302.50" cy="624.50" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="310.00" cy="603.75" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="317.50" cy="582.00" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="325.00" cy="559.25" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="332.50" cy="535.50" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="340.00" cy="510.75" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="347.50" cy="485.00" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="355.00" cy="458.25" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="362.50" cy="430.50" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="370.00" cy="401.75" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="377.50" cy="372.00" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="385.00" cy="341.25" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="392.50" cy="309.50" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="400.00" cy="276.75" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="407.50" cy="243.00" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="415.00" cy="208.25" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="422.50" cy="172.50" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="430.00" cy="135.75" r="2.6" fill="#a9b3bf" stroke="none" stroke-width="1"/>
+<circle cx="205.00" cy="803.25" r="12" fill="none" stroke="#b03a9b" stroke-width="4"/>
+<circle cx="205.00" cy="803.25" r="5" fill="#1769aa" stroke="#ffffff" stroke-width="2"/>
+<path d="M 280.00 726.75 L 289.00 743.75 L 271.00 743.75 Z" fill="#e58a20" stroke="#ffffff" stroke-width="2"/>
+<path d="M 430.00 591.75 L 439.00 608.75 L 421.00 608.75 Z" fill="#a94b3c" stroke="#ffffff" stroke-width="2"/>
+<path d="M 280.00 672.75 L 288.00 680.75 L 280.00 688.75 L 272.00 680.75 Z" fill="#24845e" stroke="#ffffff" stroke-width="2"/>
+<path d="M 430.00 127.75 L 438.00 135.75 L 430.00 143.75 L 422.00 135.75 Z" fill="#24845e" stroke="#ffffff" stroke-width="2"/>
+<text x="185.00" y="778.25" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#25364a">Current + CP 1 s / 3 s</text>
+<text x="294.00" y="739.75" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#25364a">CV 1 s</text>
+<text x="348.00" y="603.75" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#25364a">CV 3 s</text>
+<text x="294.00" y="675.75" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#25364a">Truth 1 s</text>
+<text x="338.00" y="123.75" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#25364a">Truth 3 s</text>
+<rect x="550" y="100" width="490" height="725" rx="12" fill="#f4f8fc"/>
+<text x="580" y="144" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#152336">What the model can see</text>
+<line x1="580" y1="178" x2="625" y2="178" stroke="#1769aa" stroke-width="4"/>
+<text x="645" y="184" font-family="Arial,sans-serif" font-size="16" fill="#25364a">Observed positions through current time</text>
+<circle cx="602" cy="217" r="7" fill="#1769aa"/>
+<text x="645" y="223" font-family="Arial,sans-serif" font-size="16" fill="#25364a">Current prediction point</text>
+<text x="580" y="278" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#152336">Held out for scoring</text>
+<line x1="580" y1="313" x2="625" y2="313" stroke="#7a8795" stroke-width="4" stroke-dasharray="7 6"/>
+<text x="645" y="319" font-family="Arial,sans-serif" font-size="16" fill="#25364a">Future truth positions only</text>
+<path d="M 602 344 L 610 352 L 602 360 L 594 352 Z" fill="#24845e"/>
+<text x="645" y="358" font-family="Arial,sans-serif" font-size="16" fill="#25364a">Scored truth at 1 s and 3 s</text>
+<text x="580" y="421" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#152336">Endpoint predictions</text>
+<circle cx="602" cy="455" r="11" fill="none" stroke="#b03a9b" stroke-width="4"/>
+<text x="645" y="461" font-family="Arial,sans-serif" font-size="16" fill="#25364a">Constant position · 1 s and 3 s</text>
+<path d="M 602 485 L 611 502 L 593 502 Z" fill="#e58a20"/>
+<text x="645" y="500" font-family="Arial,sans-serif" font-size="16" fill="#25364a">Constant velocity · 1 s</text>
+<path d="M 602 525 L 611 542 L 593 542 Z" fill="#a94b3c"/>
+<text x="645" y="540" font-family="Arial,sans-serif" font-size="16" fill="#25364a">Constant velocity · 3 s</text>
+<line x1="580" y1="580" x2="1010" y2="580" stroke="#cbd5df"/>
+<text x="580" y="620" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152336">Endpoint comparison, not a path forecast</text>
+<text x="580" y="654" font-family="Arial,sans-serif" font-size="15" fill="#46576b">The blue and gray lines connect known states.</text>
+<text x="580" y="681" font-family="Arial,sans-serif" font-size="15" fill="#46576b">Only the colored endpoint markers are predictions.</text>
+<text x="580" y="724" font-family="Arial,sans-serif" font-size="15" fill="#46576b">Each baseline is scored against the same future truth.</text>
+<text x="580" y="778" font-family="Arial,sans-serif" font-size="14" fill="#46576b">Custom fixture illustration · not a Waymo benchmark</text>
+</svg>

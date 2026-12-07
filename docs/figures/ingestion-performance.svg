@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="630" viewBox="0 0 920 630" role="img" aria-labelledby="title desc">
+<title id="title">Faster input checks, identical results</title>
+<desc id="desc">Three local runs per version. Median ingest and validate time fell from 63.7 to 49.0 seconds; complete internal pipeline time fell from 82.1 to 67.2 seconds. Small dots show individual runs.</desc>
+<style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#15243a} .title{font-size:32px;font-weight:750} .subtitle{font-size:19px} .head{font-size:22px;font-weight:700} .summary{font-size:30px;font-weight:750} .change{font-size:20px;font-weight:700;fill:#075f46} .label{font-size:18px;font-weight:650} .value{font-size:23px;font-weight:750} .note{font-size:16px} .tick{font-size:16px;fill:#40536c} .axis{stroke:#53667d;stroke-width:1.5} .baseline{fill:#174ea6} .optimized{fill:#087f5b}</style>
+<rect width="920" height="630" fill="#fff"/>
+<text class="title" x="32" y="48">Faster input checks, identical results</text>
+<text class="subtitle" x="32" y="82">300 scenarios · 3 private shards · 1 worker · 3 runs per version</text>
+<rect class="baseline" x="33" y="107" width="15" height="15" rx="3"/>
+<text class="note" x="56" y="120">Before</text>
+<rect class="optimized" x="145" y="107" width="15" height="15" rx="3"/>
+<text class="note" x="168" y="120">After</text>
+<circle cx="271" cy="114" r="4" fill="#15243a"/>
+<text class="note" x="283" y="120">Dots: individual runs · bars: medians</text>
+<rect x="20" y="142" width="880" height="180" rx="12" fill="#f7f9fc" stroke="#d1dbe8"/>
+<text class="head" x="36" y="176">Ingest and validate</text>
+<text class="summary" x="36" y="218">63.7 → 49.0 s</text>
+<text class="change" x="660" y="218">23% lower</text>
+<text class="label" x="36" y="252">Before</text>
+<rect class="baseline" x="244" y="237" width="339.76" height="15" rx="5"/>
+<text class="value" x="756" y="253">63.7 s</text>
+<circle class="baseline" cx="585.375" cy="260" r="3.5" data-value="64.007805041"><title>64.007805041 s</title></circle>
+<circle class="baseline" cx="583.762" cy="260" r="3.5" data-value="63.705394"><title>63.705394 s</title></circle>
+<circle class="baseline" cx="580.896" cy="260" r="3.5" data-value="63.168061583"><title>63.168061583 s</title></circle>
+<text class="label" x="36" y="299">After</text>
+<rect class="optimized" x="244" y="284" width="261.10" height="15" rx="5"/>
+<text class="value" x="756" y="300">49.0 s</text>
+<circle class="optimized" cx="504.492" cy="307" r="3.5" data-value="48.842210167"><title>48.842210167 s</title></circle>
+<circle class="optimized" cx="514.533" cy="307" r="3.5" data-value="50.724937458"><title>50.724937458 s</title></circle>
+<circle class="optimized" cx="505.101" cy="307" r="3.5" data-value="48.956370708"><title>48.956370708 s</title></circle>
+<rect x="20" y="336" width="880" height="180" rx="12" fill="#f7f9fc" stroke="#d1dbe8"/>
+<text class="head" x="36" y="370">Complete internal pipeline</text>
+<text class="summary" x="36" y="412">82.1 → 67.2 s</text>
+<text class="change" x="660" y="412">18% lower</text>
+<text class="label" x="36" y="446">Before</text>
+<rect class="baseline" x="244" y="431" width="437.95" height="15" rx="5"/>
+<text class="value" x="756" y="447">82.1 s</text>
+<circle class="baseline" cx="681.948" cy="454" r="3.5" data-value="82.115327166"><title>82.115327166 s</title></circle>
+<circle class="baseline" cx="684.169" cy="454" r="3.5" data-value="82.53167025"><title>82.53167025 s</title></circle>
+<circle class="baseline" cx="681.383" cy="454" r="3.5" data-value="82.009284917"><title>82.009284917 s</title></circle>
+<text class="label" x="36" y="493">After</text>
+<rect class="optimized" x="244" y="478" width="358.53" height="15" rx="5"/>
+<text class="value" x="756" y="494">67.2 s</text>
+<circle class="optimized" cx="601.923" cy="501" r="3.5" data-value="67.110574667"><title>67.110574667 s</title></circle>
+<circle class="optimized" cx="615.073" cy="501" r="3.5" data-value="69.576223708"><title>69.576223708 s</title></circle>
+<circle class="optimized" cx="602.535" cy="501" r="3.5" data-value="67.225273041"><title>67.225273041 s</title></circle>
+<line class="axis" x1="244" y1="553" x2="724" y2="553"/>
+<line class="axis" x1="244.00" y1="553" x2="244.00" y2="561"/>
+<text class="tick" x="244.00" y="583" text-anchor="middle">0</text>
+<line class="axis" x1="404.00" y1="553" x2="404.00" y2="561"/>
+<text class="tick" x="404.00" y="583" text-anchor="middle">30</text>
+<line class="axis" x1="564.00" y1="553" x2="564.00" y2="561"/>
+<text class="tick" x="564.00" y="583" text-anchor="middle">60</text>
+<line class="axis" x1="724.00" y1="553" x2="724.00" y2="561"/>
+<text class="tick" x="724.00" y="583" text-anchor="middle">90</text>
+<text class="note" x="742" y="583">Time (seconds)</text>
+<text class="note" x="32" y="615">Internal timing excludes Python startup · Canonical output matched exactly</text>
+</svg>
